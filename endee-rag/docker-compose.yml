@@ -1,0 +1,35 @@
+services:
+  endee-server:
+    image: endeeio/endee-server:latest
+    container_name: endee-server
+    ports:
+      - "8080:8080"
+    ulimits:
+      nofile: 100000
+    volumes:
+      - endee-data:/data
+    restart: unless-stopped
+
+  rag-backend:
+    build: ./backend
+    container_name: rag-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    depends_on:
+      - endee-server
+    restart: unless-stopped
+
+  rag-frontend:
+    image: nginx:alpine
+    container_name: rag-frontend
+    ports:
+      - "3000:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html
+    depends_on:
+      - rag-backend
+
+volumes:
+  endee-data:

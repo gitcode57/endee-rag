@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+requests
+msgpack
+sentence-transformers
+openai
+python-multipart
+pydantic
